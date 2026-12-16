@@ -1,0 +1,35 @@
+[project]
+name = "mintless"
+version = "0.1.0"
+description = "A local-first MCP server that imports bank CSV exports, categorizes transactions with local rules, and exposes spend queries to agents with no Plaid or cloud banking API. For privacy-conscious users who want a personal finance assistant."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+mintless = "mintless.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mintless*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
