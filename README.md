@@ -24,7 +24,17 @@ pip install -e ".[dev]"
 
 ## Limitations
 
-<!-- Honest and short: what it does NOT do, known gaps. -->
+- **CSV formats vary.** Each bank exports its own dialect (headers, date formats,
+  sign conventions). The parser handles the common shapes, but an unfamiliar
+  export may need a small tweak to the header/date detection.
+- **No bank sync, no Plaid.** Mintless only reads CSV files you export yourself.
+  There is no live account connection, no OAuth, no polling.
+- **Regex rules only.** Categorization is a list of regex patterns you write.
+  There is no ML, no fuzzy matching, no learning from past categorizations.
+- **Single currency, integer cents.** All amounts are stored as integer cents in
+  one currency. Multi-currency accounts and sub-cent precision are not supported.
+- **No budgets or alerts yet.** There is no budget tracking, no spending alerts,
+  and no notifications. Spend queries are read-only.
 
 ## Development
 
