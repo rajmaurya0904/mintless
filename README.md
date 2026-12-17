@@ -2,7 +2,7 @@
 
 **A local-first MCP server that imports bank CSV exports, categorizes transactions with local rules, and exposes spend queries to agents with no Plaid or cloud banking API. For privacy-conscious users who want a personal finance assistant.**
 
-<!-- THE PROBLEM: 2-3 concrete lines on the annoying thing this removes. -->
+Plaid and the cloud banking APIs it sits on mean your transaction history lives on someone else's servers, gets logged, and can be read by anyone with the right token. Mintless removes that: you drop a CSV export from your bank into a folder, and everything — parsing, categorization, querying — happens on your own machine. No account, no API key, no data leaving your computer.
 
 ## Example
 
